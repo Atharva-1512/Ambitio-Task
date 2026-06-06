@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.gemini/
+data/uploads/*
+!data/uploads/.gitkeep
+data/feedback_rules.json
+*.log

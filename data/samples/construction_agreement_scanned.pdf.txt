@@ -1,0 +1,29 @@
+AGREEMENT FOR CONSTRUCTION SERVICES
+This Agreement (the "Contract") is made and entered into this 14th day of October, 2021 (the "Effective Date"), by and between ACME DEVELOPMENT CORP. ("Owner"), having its principal place of business at 100 Plaza Way, Suite 400, and BUILDCRAFT PARTNERS LLC ("Contractor"), located at 450 Industrial Parkway.
+
+WHEREAS, Owner desires to retain Contractor to perform certain construction services as set forth herein, and Contractor agrees to perform such services.
+
+1. SCOPE OF WORK. Contractor shall perform all work described in Exhibit A (the "Project"). Work includes foundation grading, structural steel erection, and initial utility hookups.
+[Handwritten scribble on margin: "Verify water line depth is min 4 feet! - R.J."]
+[Faded text] Contractor shall perform the work in a professional manner and in compliance with all local zoning ordinances.
+
+2. CONTRACT SUM & PAYMENT. The Owner shall pay the Contractor the total sum of $1,250,000 (One Million Two Hundred Fifty Thousand Dollars) for the complete performance of the work. Payments shall be made in installments based on project milestones:
+- 10% mobilization deposit ($125,000)
+- 30% upon foundation completion
+- 40% upon structural framing completion
+- 20% final completion and inspection
+[Handwritten scribble: "Milestone payments subject to 5% retention fee. Hold until final signoff."]
+
+3. TIME OF PERFORMANCE. The Contractor shall commence work on November 1, 2021, and shall achieve substantial completion of the project no later than December 1, 2022 (the "Completion Date"). Time is of the essence.
+[Handwritten scribble next to Completion Date: "Extended to Feb 15, 2023 due to supply chain delay. Approved by Acme PM 05/12/22."]
+
+4. LIQUIDATED DAMAGES. If the Contractor fails to achieve substantial completion by the Completion Date, Contractor shall pay Owner the sum of $500 (five hundred dollars) [partially blurred: "per day"] as liquidated damages, and not as a penalty, for each calendar day of delay until the work is substantially complete.
+
+5. GOVERNING LAW. This Contract shall be governed by, and construed in accordance with, the laws of the State of Delaware, without regard to its conflict of law principles.
+
+6. DISPUTE RESOLUTION. Any controversy or claim arising out of or relating to this Contract, or the breach thereof, shall be settled by binding arbitration in Wilmington, Delaware, in accordance with the rules of the American Arbitration Association (AAA).
+
+IN WITNESS WHEREOF, the parties hereto have executed this Agreement as of the date first written above.
+Signed,
+Acme Development Corp: By: [Signature: Arthur Pendelton] Arthur Pendelton, VP Construction
+BuildCraft Partners LLC: By: [Signature: Marcus Vance] Marcus Vance, Managing Director

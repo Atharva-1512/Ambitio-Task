@@ -1,0 +1,18 @@
+SUPERIOR COURT OF THE STATE OF CALIFORNIA
+FOR THE COUNTY OF LOS ANGELES
+STATE OF CALIFORNIA, Plaintiff, vs. GREGORY JAMISON, Defendant.
+Case No. 22-CV-804
+DEPOSITION OF DR. ARTHUR VANCE
+Date: March 8, 2022
+Location: 900 Wilshire Boulevard, Los Angeles, CA
+Reporter: Cheryl Higgins, CSR No. 9044
+
+EXCERPT OF TESTIMONY (Pages 45-47):
+Q: Dr. Vance, can you describe the structural integrity of the retaining wall prior to the failure on January 14?
+A: Yes. Based on our core sample drills, we noted a significant pocket of moisture ingress directly behind the secondary support column. This suggests that the weep holes were clogged, or perhaps never installed in accordance with the approved architectural plans.
+Q: In your professional opinion, would a standard inspection have caught this?
+A: [Unclear] Yes, if they used ground-penetrating radar. However, a simple visual inspection would not have revealed the water accumulation, only the surface cracking, which at that point was less than 2 millimeters wide.
+Q: And whose responsibility was it to inspect these weep holes?
+[Objection by Mr. Hastings: Calls for legal conclusion, lack of foundation.]
+A: Typically, the site inspector signs off on concrete pours. Our records show the final pour inspection was signed by a J. Mercer on September 4, 2020.
+[Handwritten scribble: "J. Mercer was subcontractor's cousin. Check potential conflict of interest!"]

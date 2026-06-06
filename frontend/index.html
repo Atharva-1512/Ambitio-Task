@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambitio Document Intel - Legal Ingestion & Drafting System</title>
+    <!-- Google Fonts: Inter and Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-icon">▲</span>
+                <h1>Ambitio <span>DocIntel</span></h1>
+            </div>
+            <div class="system-status">
+                <span class="status-pulse"></span>
+                <span id="api-status">Connecting to Backend...</span>
+            </div>
+        </header>
+
+        <!-- Main Layout Grid -->
+        <div class="app-layout">
+            
+            <!-- Left Sidebar: Documents Panel -->
+            <aside class="sidebar">
+                <div class="panel-section">
+                    <h2>Ingest Documents</h2>
+                    <div class="upload-zone" id="upload-zone">
+                        <input type="file" id="file-input" multiple accept=".pdf,.png,.jpg,.jpeg,.txt" class="hidden">
+                        <div class="upload-icon">📂</div>
+                        <p class="upload-title">Drag & drop files here</p>
+                        <p class="upload-subtitle">PDF, PNG, JPG, or TXT up to 10MB</p>
+                        <button class="btn btn-secondary btn-sm" id="upload-btn">Browse Files</button>
+                    </div>
+                </div>
+
+                <div class="panel-section flex-grow">
+                    <div class="section-header">
+                        <h2>Document Library</h2>
+                        <span class="badge" id="doc-count">0 files</span>
+                    </div>
+                    <div class="document-list" id="document-list">
+                        <!-- Documents will be dynamically inserted here -->
+                        <div class="empty-state">
+                            <p>No documents uploaded yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center/Right Main Workspace -->
+            <main class="main-content">
+                
+                <!-- Step 1 & 2: Context & Action -->
+                <section class="workspace-section control-panel">
+                    <div class="control-row">
+                        <div class="control-col">
+                            <label class="control-label">1. Select Context Documents</label>
+                            <div class="context-selector" id="context-selector">
+                                <!-- Checkboxes will be inserted dynamically -->
+                                <p class="loading-placeholder">Loading documents...</p>
+                            </div>
+                        </div>
+                        <div class="control-col">
+                            <label class="control-label" for="task-type">2. Choose Output Format</label>
+                            <select id="task-type" class="form-select">
+                                <option value="title_review">Title Review Summary</option>
+                                <option value="case_summary" selected>Case Fact Summary</option>
+                                <option value="memo">First-Pass Internal Memo</option>
+                                <option value="checklist">Document Checklist</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="control-row margin-top">
+                        <div class="control-col full-width">
+                            <label class="control-label" for="custom-instructions">Custom Guidelines / Context Queries</label>
+                            <input type="text" id="custom-instructions" class="form-input" placeholder="e.g. Focus on liability clauses, rent control municipal code checks, or expert witness claims...">
+                        </div>
+                    </div>
+
+                    <div class="action-bar">
+                        <button class="btn btn-primary" id="generate-btn">
+                            <span class="btn-text">Generate Grounded Draft</span>
+                            <span class="spinner hidden"></span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Step 3: Grounded Output Workspace (Generated Draft & RAG Evidence) -->
+                <section class="workspace-section grid-2-col" id="draft-workspace">
+                    
+                    <!-- Left: Grounded Output View/Edit -->
+                    <div class="workspace-card flex-column">
+                        <div class="card-header">
+                            <h3>Generated Draft Workspace</h3>
+                            <div class="card-actions">
+                                <button class="btn btn-secondary btn-sm" id="edit-mode-btn">Edit Draft</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Draft Display Area -->
+                        <div class="draft-display-container" id="draft-display-container">
+                            <div class="draft-viewer" id="draft-viewer">
+                                <p class="placeholder-text">Select documents and click "Generate Grounded Draft" to create a report.</p>
+                            </div>
+                            
+                            <!-- Edit Mode Textarea -->
+                            <div class="draft-editor-wrapper hidden" id="draft-editor-wrapper">
+                                <textarea id="draft-editor" class="draft-textarea"></textarea>
+                                <div class="editor-actions">
+                                    <button class="btn btn-secondary btn-sm" id="cancel-edit-btn">Cancel</button>
+                                    <button class="btn btn-primary btn-sm" id="submit-edits-btn">
+                                        Submit Edits & Retrain Loop
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Grounded Evidence Inspector -->
+                    <div class="workspace-card flex-column">
+                        <div class="card-header">
+                            <h3>Grounded Evidence Index</h3>
+                            <span class="badge badge-accent" id="evidence-count">0 sources</span>
+                        </div>
+                        <div class="evidence-list" id="evidence-list">
+                            <!-- Retrieved chunks will go here -->
+                            <div class="empty-state">
+                                <p>No evidence retrieved. Generate a draft to inspect supporting passages.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Step 4: Improvement & Rule Manager -->
+                <section class="workspace-section feedback-panel">
+                    <div class="panel-header">
+                        <div class="panel-header-title">
+                            <span class="panel-header-icon">⚙️</span>
+                            <h2>Rule Learner Loop (System Learning)</h2>
+                        </div>
+                        <p class="panel-subtitle">These formatting and stylistic rules were learned from your manual edits and will guide future generations.</p>
+                    </div>
+                    <div class="rules-container">
+                        <div class="rules-list" id="rules-list">
+                            <!-- Learned rules will be inserted here -->
+                            <div class="empty-state">
+                                <p>No rules learned yet. Edit a generated draft and submit to retrain the model!</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Document Preview Modal -->
+    <div class="modal hidden" id="doc-modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content">
+            <header class="modal-header">
+                <h3 id="modal-doc-title">Document Details</h3>
+                <button class="modal-close" id="modal-close-btn">&times;</button>
+            </header>
+            <div class="modal-body">
+                <div class="modal-tabs">
+                    <button class="tab-btn active" data-tab="extracted-metadata">Key Fields</button>
+                    <button class="tab-btn" data-tab="raw-ocr">Extracted Text (OCR)</button>
+                </div>
+                
+                <div class="tab-content active" id="extracted-metadata">
+                    <div class="metadata-grid" id="modal-metadata-grid">
+                        <!-- Key-Value pairs will go here -->
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="raw-ocr">
+                    <pre class="ocr-text-viewer" id="modal-ocr-text"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
